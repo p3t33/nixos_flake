@@ -38,6 +38,7 @@
   networking.hostId = "b8835c95";
 
   users.users.${hostSpecific.primeUsername} = {
+    linger = true;
 
     # By default will create /etc/ssh/authorized_keys.d/$USER file with this key in it.
     # This key is added for passwordless login and this key is for VM only
@@ -46,7 +47,4 @@
       config.custom.shared.sshPublicKeys.work-pc.key
     ];
   };
-
-  # Enable automatic login for the user.
-  services.getty.autologinUser = hostSpecific.primeUsername;
 }

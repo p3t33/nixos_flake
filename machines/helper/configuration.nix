@@ -32,6 +32,7 @@
   virtualisation.incus.enable = true;
 
   users.users.${hostSpecific.primeUsername} = {
+    linger = true;
     openssh.authorizedKeys.keys = [
       config.custom.shared.sshPublicKeys.home-desktop.key
       config.custom.shared.sshPublicKeys.work-pc.key
@@ -40,6 +41,4 @@
 
   boot.zfs.forceImportRoot = false;
   networking.hostId = "48ca4565";
-
-  services.getty.autologinUser = hostSpecific.primeUsername;
 }
