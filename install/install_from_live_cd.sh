@@ -31,7 +31,7 @@ partition_disks() {
 
 place_sops_key() {
   echo "Placing sops age key..."
-  sudo install -D -m644 "$KEY_PATH" "/mnt$SOPS_KEY_DEST"
+  sudo install -D -m600 "$KEY_PATH" "/mnt$SOPS_KEY_DEST"
 }
 
 install_nixos() {

@@ -23,7 +23,7 @@ prepare_extra_files() {
   EXTRA_FILES_DIR=$(mktemp -d)
   trap 'rm -rf "$EXTRA_FILES_DIR"' EXIT
 
-  install -D -m644 "$KEY_PATH" "$EXTRA_FILES_DIR$SOPS_KEY_DEST"
+  install -D -m600 "$KEY_PATH" "$EXTRA_FILES_DIR$SOPS_KEY_DEST"
 }
 
 deploy() {
