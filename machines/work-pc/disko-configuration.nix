@@ -22,7 +22,9 @@
               content = {
                 type = "luks";
                 name = "crypted";
+                enrollFido2 = true;
                 settings.allowDiscards = true;
+                settings.crypttabExtraOpts = [ "fido2-device=auto" "token-timeout=10s" ];
                 content = {
                   type = "filesystem";
                   format = "ext4";
