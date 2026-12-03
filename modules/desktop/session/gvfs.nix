@@ -15,7 +15,7 @@ in
 
     config = lib.mkIf cfg.enable {
       services.gvfs.enable = true;
-      environment.systemPackages = with pkgs; [ libmtp jmtpfs ];
+      environment.systemPackages = [ pkgs.libmtp ];
     };
 };
 }
