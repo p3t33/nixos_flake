@@ -148,7 +148,7 @@ in
 
   programs.emacs = {
     # Review this explicit version choice on every NixOS stable upgrade.
-    package = pkgs.emacs30-pgtk;
+    package = pkgs.emacs-pgtk;
 
     # programs.emacs.extraConfig is responsible to create a configuration file for
     # Emacs but this file, although interpreted as init.el(in logs) isn't located in ~/.emacs.d.

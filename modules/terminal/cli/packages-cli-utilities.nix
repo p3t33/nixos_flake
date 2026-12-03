@@ -19,8 +19,6 @@ in
     environment.systemPackages = with pkgs; [
       # presentation
       presenterm
-      slides
-      haskellPackages.patat
       w3m
 
       # media

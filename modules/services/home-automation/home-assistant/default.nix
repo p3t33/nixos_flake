@@ -22,7 +22,6 @@
         hassil
       ];
 
-      openFirewall = false;
       extraComponents = [
         "sun"          # sunrise/sunset, used by automations
         "met"          # free weather forecast, no API key needed

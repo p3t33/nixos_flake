@@ -23,11 +23,11 @@
 
     # Publisher: makes this host discoverable on the LAN.
     #
-    # publish.addresses — Avahi responds to mDNS queries asking "who is nas.local?"
+    # settings.publish.publish-addresses — Avahi responds to mDNS queries asking "who is nas.local?"
     # with this host's IP. Also proactively multicasts its address records on
     # startup and on IP changes so other hosts can update their caches.
     #
-    # publish.userServices — allows services such as CUPS and Samba to register
+    # settings.publish.disable-user-service-publishing — allows services such as CUPS and Samba to register
     # their own DNS-SD service records with Avahi via D-Bus, so Avahi can
     # broadcast them on the network (e.g. "Dymo printer available at nas:631").
     #
@@ -35,14 +35,16 @@
     # host gets nssmdns4 and openFirewall as well.
     (lib.mkIf config.custom.services.avahi.publisher.enable {
       services.avahi = {
-        enable                = true; # starts the Avahi daemon.
-        # Master switch for all publishing — without this, publish.addresses
-        # and publish.userServices have no effect.
-        publish.enable        = true;
-        publish.addresses     = true; # respond to queries about this host's hostname/IP.
-        # allows other services such as CUPS, Samba to register with Avahi
-        # for it to broadcast them on the network.
-        publish.userServices  = true;
+        enable = true; # starts the Avahi daemon.
+        settings.publish = {
+          # Master switch for all publishing — without this, settings.publish.publish-addresses
+          # and settings.publish.disable-user-service-publishing have no effect.
+          disable-publishing = false;
+          publish-addresses = true; # respond to queries about this host's hostname/IP.
+          # allows other services such as CUPS, Samba to register with Avahi
+          # for it to broadcast them on the network.
+          disable-user-service-publishing = false;
+        };
       };
     })
   ];

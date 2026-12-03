@@ -239,10 +239,10 @@ in
 
       # Review these pinned npm package versions on every NixOS stable upgrade.
       packages = [
-        "npm:@mjakl/pi-subagent@3.1.0"
+        "npm:@mjakl/pi-subagent@4.0.0"
         "npm:pi-ask-user@0.17.2"
-        "npm:@narumitw/pi-usage@0.69.2"
-        "npm:pi-vim-editor@0.10.0"
+        "npm:@narumitw/pi-usage@0.70.5"
+        "npm:pi-vim-editor@0.10.1"
       ];
 
       settings = {

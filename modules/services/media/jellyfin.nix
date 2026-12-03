@@ -309,14 +309,14 @@ in
           sleep 2
         done
 
-        new_temp_file CURL_CONFIG
-        printf 'header = "X-Emby-Token: %s"\n' "$ACCESS_TOKEN" > "$CURL_CONFIG"
+        new_temp_file AUTH_HEADER_FILE
+        printf '%s, Token="%s"\n' "$AUTHORIZATION_HEADER" "$ACCESS_TOKEN" > "$AUTH_HEADER_FILE"
 
         curl_jellyfin() {
           local url="$1"
           shift
 
-          curl -fsS -K "$CURL_CONFIG" "$@" "$url"
+          curl -fsS -H "@$AUTH_HEADER_FILE" "$@" "$url"
         }
 
         request_jellyfin() {
@@ -325,7 +325,7 @@ in
           shift 2
           local response http_code body
 
-          response=$(curl -sS -K "$CURL_CONFIG" -w "\n%{http_code}" "$@" "$url")
+          response=$(curl -sS -H "@$AUTH_HEADER_FILE" -w "\n%{http_code}" "$@" "$url")
           http_code=$(printf '%s\n' "$response" | tail -n1)
           body=$(printf '%s\n' "$response" | sed '$d')
 

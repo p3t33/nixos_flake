@@ -20,7 +20,7 @@ in
     # -------
 
     # support for LaTex and To export to pdf
-    texlive.combined.scheme-full
+    texliveFull
   ]);
 
   programs.emacs.extraPackages = epkgs: with epkgs; [

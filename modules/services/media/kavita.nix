@@ -25,10 +25,11 @@ in
     users.users.${cfg.user}.extraGroups = [ config.custom.shared.mediaGroup ];
 
     services.kavita = {
-      tokenKeyFile = config.sops.secrets."kavita/tokenKey".path;
+      credentials.token_key = config.sops.secrets."kavita/tokenKey".path;
       settings = {
         IpAddresses = config.custom.shared.localHostIPv4;
         Port = 5000;
+        TokenKey = "@token_key@";
       };
     };
 

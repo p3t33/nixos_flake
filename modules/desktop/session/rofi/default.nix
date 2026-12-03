@@ -32,7 +32,6 @@ in
         rofi-power-menu
       ];
 
-      font = "${config.custom.shared.font.sansSerif} 20";
       theme =
         let
           mkL = config.lib.formats.rasi.mkLiteral;
@@ -136,7 +135,8 @@ in
           };
         };
 
-      extraConfig = {
+      settings = {
+        font = "${config.custom.shared.font.sansSerif} 20";
         show-icons = true;
         # I am using # as a delimiter because this is the recommendation on rofi man page for i3wm
         # This is the default list of models that will be available.
