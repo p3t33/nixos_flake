@@ -50,6 +50,8 @@ in
         grafana-pyroscope-app
         grafana-exploretraces-app
         grafana-metricsdrilldown-app
+        prometheus
+        loki
       ];
 
       provision = {
