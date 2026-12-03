@@ -37,7 +37,8 @@ in
        (define-key org-mode-map (kbd "M-j") 'org-move-subtree-down)
        (define-key org-mode-map (kbd "M-k") 'org-move-subtree-up)
 
-
+       ;; Bind physical Tab without overriding C-i jump-forward.
+       (evil-define-key 'normal org-mode-map (kbd "<tab>") 'org-cycle)
 
        ;; Custom function to prevent M-RET from splitting list items
        (defun my/org-meta-return-dwim ()
