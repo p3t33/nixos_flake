@@ -53,7 +53,6 @@
 
            -- No timeout for leader key
            vim.o.timeout = false
-           vim.o.ttimeout = false
 
            -- Colorscheme
            vim.cmd("colorscheme codedark")
