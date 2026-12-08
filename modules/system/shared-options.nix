@@ -165,11 +165,11 @@
       sshPublicKeys = lib.mkOption {
           default = {
               work-pc = {
-                  key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFMZ7lwYos3kwgGNff76kAjUchcSAT2yjKWwf0dZKtsY openpgp:0xEDC5F14F";
+                  key = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKWPwNBV8CRH90UcHSamn9iVQPnvT2orm33Tow5Wda8neyIZ+y89DkRLM5CzAOwruE4RqxubRBwtUpvi5C11S8ZxvDl+1A2x3vtb9YC+slis/98+HfrQQwx4maXFeDFyAQ== openpgp:0xCB00A74F";
               };
 
               home-desktop = {
-                  key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvNm5eCx93uwyiJUIy/scH8UMOUfifzw6PrYLLbBnV+ openpgp:0x6799A2F2";
+                  key = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBGPN9XMBtUMU6GefnYXBxQZUfMsd+FuGhDsFElHAJ4cytejMZi9+Uf1+rrX2t/Xv2A11+OquwjB7eeaB8+SQLUi2lGrVi99BRCw4cdDZK8frLZWoDiY96dotv6NOiDnnTg== openpgp:0x44BE5C73";
               };
           };
 

@@ -49,7 +49,7 @@
       sftpBackup = {
         enable = true;
         authorizedKeys = [
-          ''from="192.168.1.1" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXwzY+c2nMYs5xNTi+KLfRbMLorWkVrHc/R0M8SN51f router-network-backup''
+          ''from="192.168.1.1" ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBFzSvqk5y+g8tq14cqjKBqyy5nkLJ1rXpIHcVreDUvv2y2vS5acxoj5zhjCjY4EGs3LhJngbZgacAVQixALwrQSWqlFbN/vBG47D+ZG0ova6sNwr1+O99XyLwi0P+Wvszg== router-network-backup''
         ];
       };
 

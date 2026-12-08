@@ -11,6 +11,7 @@ in
 
   programs.antigravity-cli.enable = true;
   programs.gpg.enable = true;
+  programs.git.signing.key = "706318AA6E7AAE5B940C1D34A2615571865FB116!";
   programs.wezterm.enable = true;
 
   custom = {
