@@ -90,7 +90,7 @@ in
         git config user.email <email>
 
         # create worktree tacking remote
-        git worktree add -b <name> <path> <remote>/<branch>
+        git worktree add -b <name> "<path>" <remote>/<branch>
 
         # Search git log comment message for a string
         git log --grep="<string>"
@@ -129,13 +129,13 @@ in
         # git format-patch <first>^..<last>
 
         # apply commit with message
-        git am <name>.patch
+        git am "<name>.patch"
 
         # apply series of commits
         git am patches/*.patch
 
         # apply without commit message
-        git apply <name>.patch
+        git apply "<name>.patch"
 
         # set remote refs for bare repo after clone
         git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
@@ -156,16 +156,16 @@ in
       ssh = ''
         % ssh
         # generate ed25519 key
-        ssh-keygen -f ~/.ssh/<key_name> -t ed25519 -C "<comment>"
+        ssh-keygen -f ~/.ssh/"<key_name>" -t ed25519 -C "<comment>"
 
         # local port forwarding
         ssh -N -L 127.0.0.1:<local_port>:127.0.0.1:<remote_port> <user>@<remote_ip>
 
         # copy key to remote
-        ssh-copy-id -i ~/.ssh/<privare_key_name> <user>@<remote_ip>
+        ssh-copy-id -i ~/.ssh/"<privare_key_name>" <user>@<remote_ip>
 
         # copy hardware public key to remote
-        ssh-copy-id -f -i ~/.ssh/<privare_key_name>.pub <user>@<remote_ip>
+        ssh-copy-id -f -i ~/.ssh/"<privare_key_name>.pub" <user>@<remote_ip>
 
         # remove old host key
         ssh-keygen -R <ip-of-host>
@@ -177,16 +177,16 @@ in
       compression = ''
         % compression, tar
         # create tar archive
-        tar -cvf <archive_name> <path_to_compress>
+        tar -cvf "<archive_name>" "<path_to_compress>"
 
         # Extract tar archive
-        tar -xvf <path_to_archive>
+        tar -xvf "<path_to_archive>"
 
         # create compressed tar archive with gzip
-        tar -czvf <archive_name> <path_to_compress>
+        tar -czvf "<archive_name>" "<path_to_compress>"
 
         # Extract compressed tar archive
-        tar -xzvf <path_to_archive>
+        tar -xzvf "<path_to_archive>"
       '';
 
       network_manager = ''
@@ -232,6 +232,18 @@ in
         # show log for specific boot
         journalctl -b <boot_number>
 
+      '';
+
+      plantuml = ''
+        % plantuml
+        # exporting into pdf
+        plantuml --format pdf "<puml_file>"
+
+        # exporting into png default.
+        plantuml --format png "<puml_file>"
+
+        # exporting into svg, scalable diagrms for docs and web pages.
+        plantuml --format svg "<puml_file>"
       '';
     };
   };
