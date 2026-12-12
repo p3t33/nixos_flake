@@ -242,7 +242,7 @@ in
         "npm:@mjakl/pi-subagent@4.0.0"
         "npm:pi-ask-user@0.17.2"
         "npm:@narumitw/pi-usage@0.70.5"
-        "npm:pi-vim-editor@0.10.1"
+        "npm:pi-vim-editor@0.12.0"
       ];
 
       settings = {
