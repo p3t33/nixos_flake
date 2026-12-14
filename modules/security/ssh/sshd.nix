@@ -11,9 +11,24 @@
         HostKeyAlgorithms = "ssh-mldsa44-ed25519";
         # Client to server: prove the user's identity with a hybrid post-quantum or P-384 signature.
         PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384";
-        PasswordAuthentication = false;
+
         PermitRootLogin = "no";
-        # migh need to enable it for fido/fido2
+
+        # Require public-key authentication. Neither password nor keyboard-interactive
+        # can substitute. A comma-separated list (e.g. "publickey,password")
+        # would require both methods to succeed in that order.
+        AuthenticationMethods = "publickey";
+
+        # Explicitly enable public-key authentication (enabled by default).
+        PubkeyAuthentication = true;
+
+        # Disable the SSH password method: the client supplies the prompt
+        # and sends the entered password to sshd.
+        PasswordAuthentication = false;
+
+        # Disable keyboard-interactive: sshd supplies the prompts, the client displays
+        # them, and the answers go back to sshd. PAM can supply a password or OTP prompt.
+        # This does not disable PAM account or session checks.
         KbdInteractiveAuthentication = false;
       };
     };
