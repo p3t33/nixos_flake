@@ -84,6 +84,17 @@
                        end,
                        })
 
+               vim.api.nvim_create_autocmd("FileType", {
+                 pattern = "nix",
+                 callback = function(args)
+                   local bo = vim.bo[args.buf]
+                   bo.tabstop = 2
+                   bo.softtabstop = 2
+                   bo.shiftwidth = 2
+                   bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                 end,
+               })
+
                -- Set cursorline
                vim.wo.cursorline = true
                vim.opt.guicursor:append("t:blinkon0")
