@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.starship = { lib, config, ... }:
+    homeManager.starship =
+      { lib, config, ... }:
 
       {
 

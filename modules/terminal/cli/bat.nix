@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.bat = { config, lib, ... }:
+    homeManager.bat =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.bat.enable {
           programs.bat = {

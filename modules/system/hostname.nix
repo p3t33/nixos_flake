@@ -1,10 +1,11 @@
 { ... }:
 {
-  flake.modules.nixos.hostname = {
-  hostSpecific,
-  ...
-}:
-{
-  networking.hostName = hostSpecific.hostName;
-};
+  flake.modules.nixos.hostname =
+    {
+      hostSpecific,
+      ...
+    }:
+    {
+      networking.hostName = hostSpecific.hostName;
+    };
 }

@@ -1,65 +1,66 @@
 { ... }:
 {
-  flake.modules.nixos.packages-gui = {
-  config,
-  lib,
-  pkgs,
-  pkgs-unstable,
-  ...
-}:
+  flake.modules.nixos.packages-gui =
+    {
+      config,
+      lib,
+      pkgs,
+      pkgs-unstable,
+      ...
+    }:
 
-let
-  cfg = config.custom.apps.gui;
-in
-{
-  options.custom.apps.gui.enable =
-    lib.mkEnableOption "Enable GUI utilities and graphical system tools";
+    let
+      cfg = config.custom.apps.gui;
+    in
+    {
+      options.custom.apps.gui.enable =
+        lib.mkEnableOption "Enable GUI utilities and graphical system tools";
 
-  config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
+      config = lib.mkIf cfg.enable {
+        environment.systemPackages = with pkgs; [
 
-      # web browser
-      firefox
+          # web browser
+          firefox
 
-      # messaging
-      telegram-desktop
+          # messaging
+          telegram-desktop
 
-      # graphics
-      gimp
-      vlc
+          # graphics
+          gimp
+          vlc
 
-      # note taking
-      cherrytree
+          # note taking
+          cherrytree
 
-      # terminal
-      alacritty
+          # terminal
+          alacritty
 
-      gparted
+          gparted
 
-      gpick # color picker.
-      pcmanfm
+          gpick # color picker.
+          pcmanfm
 
-      # Media
-      obs-studio # video recorder / live streming.
-      audacity # audio editing
-      kdePackages.kdenlive # video editing.
+          # Media
+          obs-studio # video recorder / live streming.
+          audacity # audio editing
+          kdePackages.kdenlive # video editing.
 
-      # Remote control
-      tigervnc
-      pkgs-unstable.nomachine-client
+          # Remote control
+          tigervnc
+          pkgs-unstable.nomachine-client
 
-      # pdf annotation
-      xournalpp
-      # pdf viewer
-      zathura
+          # pdf annotation
+          xournalpp
+          # pdf viewer
+          zathura
 
-      # diagram
-      drawio
+          # diagram
+          drawio
 
-      # comics readar
-      foliate
-      mcomix
-    ];
-  };
-};
+          # comics readar
+          foliate
+          mcomix
+        ];
+      };
+    };
 }

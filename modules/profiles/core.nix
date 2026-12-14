@@ -1,19 +1,25 @@
 { ... }:
 {
-  flake.modules.nixos.profile-system = { config, lib, ... }:
-    let g = config.custom.profiles.system; in
+  flake.modules.nixos.profile-system =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.system;
+    in
     {
       config = lib.mkIf g.core.enable {
-        custom.apps.development.enable  = true;
+        custom.apps.development.enable = true;
         custom.apps.cliUtilities.enable = true;
-        custom.apps.encryption.enable   = true;
+        custom.apps.encryption.enable = true;
         custom.networking.disableLegacyBridgeNetfilter.enable = true;
         programs.nix-ld.enable = true;
       };
     };
 
-  flake.modules.nixos.profile-system-services = { config, lib, ... }:
-    let g = config.custom.profiles.systemServices; in
+  flake.modules.nixos.profile-system-services =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.systemServices;
+    in
     {
       config = lib.mkIf g.core.enable {
         custom.services.tmuxd.enable = true;
@@ -22,8 +28,11 @@
       };
     };
 
-  flake.modules.homeManager.profile-home-manager = { config, lib, ... }:
-    let g = config.custom.profiles.homeManager; in
+  flake.modules.homeManager.profile-home-manager =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.homeManager;
+    in
     {
       config = lib.mkIf g.core.enable {
         programs.starship.enable = true;

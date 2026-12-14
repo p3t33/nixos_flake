@@ -1,4 +1,13 @@
-{ config, lib, nameToSetWithUdev, macAddress ? null, usbVendorId ? null, usbProductId ? null, usbSerial ? null, ... }:
+{
+  config,
+  lib,
+  nameToSetWithUdev,
+  macAddress ? null,
+  usbVendorId ? null,
+  usbProductId ? null,
+  usbSerial ? null,
+  ...
+}:
 
 let
   cfg = config.custom.networking.interfaces.${nameToSetWithUdev};
@@ -84,15 +93,15 @@ in
       networking.networkmanager.ensureProfiles.profiles.${cfg.staticIp.profileId} = {
 
         connection = {
-          id              = cfg.staticIp.profileId;
-          type            = "ethernet";
+          id = cfg.staticIp.profileId;
+          type = "ethernet";
           "interface-name" = nameToSetWithUdev;
-          autoconnect     = true;
+          autoconnect = true;
         };
 
         ipv4 = {
           address1 = cfg.staticIp.address;
-          method   = "manual"; # static ip
+          method = "manual"; # static ip
         };
 
         ipv6.method = "ignore";

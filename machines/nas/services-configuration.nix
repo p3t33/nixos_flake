@@ -14,7 +14,7 @@
     sonarr.enable = true;
     radarr.enable = true;
     recyclarr.enable = true;
-  # bazarr.enable = true; # needs to be added at a later point
+    # bazarr.enable = true; # needs to be added at a later point
     deluge.enable = true;
     sabnzbd.enable = true;
     gatus.enable = true;
@@ -28,7 +28,7 @@
   };
 
   systemd.tmpfiles.rules = lib.mkIf config.services.syncthing.enable [
-      "d ${config.custom.services.syncthing.syncDir} 0770 ${config.services.syncthing.user} ${config.custom.shared.dataGroup} -"
+    "d ${config.custom.services.syncthing.syncDir} 0770 ${config.services.syncthing.user} ${config.custom.shared.dataGroup} -"
   ];
 
   custom = {
@@ -41,8 +41,8 @@
     };
 
     services = {
-      avahi.publisher.enable  = true;
-      printing.server.enable  = true;
+      avahi.publisher.enable = true;
+      printing.server.enable = true;
       restic.enable = true;
       qbittorrent.enable = true;
 

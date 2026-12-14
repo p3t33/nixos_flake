@@ -1,7 +1,10 @@
 { ... }:
 {
-  flake.modules.nixos.profile-system-services = { config, lib, ... }:
-    let g = config.custom.profiles.systemServices; in
+  flake.modules.nixos.profile-system-services =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.systemServices;
+    in
     {
       config = lib.mkIf g.monitoring.enable {
         services.prometheus.enable = true;

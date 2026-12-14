@@ -1,7 +1,9 @@
 # uefi only which means that the VM needs to be set with uefi boot
 { ... }:
 let
-  pools = { rootPool = "rpool"; };
+  pools = {
+    rootPool = "rpool";
+  };
   disks = {
     os = {
       name = "os";
@@ -58,54 +60,56 @@ in
           # keyformat = "passphrase";
         };
         datasets = {
-          "ROOT" = { type = "zfs_fs"; options.mountpoint = "none"; };
+          "ROOT" = {
+            type = "zfs_fs";
+            options.mountpoint = "none";
+          };
 
           "ROOT/nixos" = {
-              type = "zfs_fs";
-              options.mountpoint = "legacy";
-              mountpoint = "/";
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            mountpoint = "/";
           };
 
           "home" = {
-              type = "zfs_fs";
-              options.mountpoint = "legacy";
-              mountpoint = "/home";
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            mountpoint = "/home";
           };
 
           "nix" = {
-              type = "zfs_fs";
-              options.mountpoint = "legacy";
-              options.compression = "lz4";
-              mountpoint = "/nix";
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            options.compression = "lz4";
+            mountpoint = "/nix";
           };
 
           "tmp" = {
-              type = "zfs_fs";
-              options.mountpoint = "legacy";
-              options."com.sun:auto-snapshot" = "false";
-              mountpoint = "/tmp";
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            options."com.sun:auto-snapshot" = "false";
+            mountpoint = "/tmp";
           };
 
           "var_log" = {
-              type = "zfs_fs";
-              options.mountpoint = "legacy";
-              mountpoint = "/var/log";
+            type = "zfs_fs";
+            options.mountpoint = "legacy";
+            mountpoint = "/var/log";
           };
 
           "reserved" = {
-              type = "zfs_fs";
-              options.mountpoint = "none";
-              options.refreservation = "2G";
-              options."com.sun:auto-snapshot" = "false";
+            type = "zfs_fs";
+            options.mountpoint = "none";
+            options.refreservation = "2G";
+            options."com.sun:auto-snapshot" = "false";
           };
           "snapshots" = {
-              type = "zfs_fs";
-              options.mountpoint = "none";
-              options."com.sun:auto-snapshot" = "false";
+            type = "zfs_fs";
+            options.mountpoint = "none";
+            options."com.sun:auto-snapshot" = "false";
           };
         };
       };
     };
   };
 }
-

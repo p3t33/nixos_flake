@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 {
 
   imports = [
@@ -21,7 +26,7 @@
   #      mode = "0600";
   #    };
   #  };
- # };
+  # };
 
   home.packages = with pkgs; [
     age

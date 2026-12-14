@@ -12,7 +12,6 @@
 
   custom.hardware.cpuVendor = "intel";
 
-
   boot.initrd.availableKernelModules = [
     "ahci"
     "xhci_pci"

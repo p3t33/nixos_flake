@@ -1,7 +1,9 @@
 # uefi only
 { ... }:
 let
-  pools = { rootPool = "rpool"; };
+  pools = {
+    rootPool = "rpool";
+  };
   disks = {
     os = {
       name = "os";
@@ -60,7 +62,10 @@ in
           compression = "lz4";
         };
         datasets = {
-          "ROOT" = { type = "zfs_fs"; options.mountpoint = "none"; };
+          "ROOT" = {
+            type = "zfs_fs";
+            options.mountpoint = "none";
+          };
 
           "ROOT/nixos" = {
             type = "zfs_fs";

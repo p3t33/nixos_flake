@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.zoxide = { config, lib, ... }:
+    homeManager.zoxide =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.zoxide.enable {
           programs.zoxide = {

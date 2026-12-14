@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.pay-respects = { config, lib, ... }:
+    homeManager.pay-respects =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.pay-respects.enable {
           programs.pay-respects = {

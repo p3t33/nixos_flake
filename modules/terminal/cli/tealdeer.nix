@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.tealdeer = { config, lib, ... }:
+    homeManager.tealdeer =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.tealdeer.enable {
           programs.tealdeer = {

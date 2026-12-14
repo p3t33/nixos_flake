@@ -1,7 +1,13 @@
 { ... }:
 {
   flake.modules = {
-    nixos.tmux = { config, pkgs, lib, ... }:
+    nixos.tmux =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
 
       let
         cfg = config.custom.services.tmuxd;
@@ -69,7 +75,8 @@
         };
       };
 
-    homeManager.tmux = {
+    homeManager.tmux =
+      {
         pkgs,
         config,
         lib,
@@ -95,11 +102,7 @@
           config.programs.zsh.enable
           && config.programs.zsh.oh-my-zsh.enable
           && lib.elem "zbell" config.programs.zsh.oh-my-zsh.plugins;
-        windowAttention =
-          if zbellEnabled then
-            "#{||:${piAttention},#{window_bell_flag}}"
-          else
-            piAttention;
+        windowAttention = if zbellEnabled then "#{||:${piAttention},#{window_bell_flag}}" else piAttention;
         inactiveWindowBackground = "#{?${windowAttention},#ebcb8b,brightblack}";
         inactiveWindowForeground = "#{?${windowAttention},black,white}";
         inactiveWindowWeight = "#{?${windowAttention},bold,nobold}";
@@ -281,7 +284,6 @@
               # -------------------------
               # are part of the general extraConfig section and use the same OSC 52 principle.
               # they are based on prefix+[, select with v/V/Ctrl-v, press y.
-
 
               # a few words about @continuum-boot and @continuum-systemd-start-cmd that
               # are not used as part of the extraConfig for the continuum plugin.

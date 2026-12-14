@@ -1,4 +1,10 @@
-{ config, lib, name, dirName, ... }:
+{
+  config,
+  lib,
+  name,
+  dirName,
+  ...
+}:
 let
   cfg = config.custom.services.syncthing;
   # name = "dev_resources";
@@ -7,7 +13,7 @@ in
 {
   options.custom.services.syncthing.settings.folders.${name} = {
     enable = lib.mkEnableOption "Enable Syncthing folder: ${name}";
-    devices  = lib.mkOption {
+    devices = lib.mkOption {
       default = [ ];
       type = lib.types.listOf lib.types.str;
       description = "List of devices to use for folder synchronization.";

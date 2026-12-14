@@ -1,13 +1,21 @@
 { ... }:
 {
   flake.modules = {
-    nixos.moolticute = { config, lib, pkgs, hostSpecific, ... }:
+    nixos.moolticute =
+      {
+        config,
+        lib,
+        pkgs,
+        hostSpecific,
+        ...
+      }:
 
       let
         cfg = config.custom.services.moolticuted;
       in
       {
-        options.custom.services.moolticuted.enable = lib.mkEnableOption "Enable the Moolticuted systemd service and udev rules";
+        options.custom.services.moolticuted.enable =
+          lib.mkEnableOption "Enable the Moolticuted systemd service and udev rules";
 
         config = lib.mkIf cfg.enable {
 
@@ -62,7 +70,8 @@
         };
       };
 
-    homeManager.moolticute = {
+    homeManager.moolticute =
+      {
         config,
         lib,
         pkgs,

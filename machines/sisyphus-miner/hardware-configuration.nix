@@ -7,11 +7,10 @@
 }:
 {
   imports = [
-  (modulesPath + "/profiles/qemu-guest.nix")
+    (modulesPath + "/profiles/qemu-guest.nix")
   ];
 
   custom.hardware.cpuVendor = "intel";
-
 
   boot.initrd.availableKernelModules = [
     "ahci"

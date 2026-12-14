@@ -13,27 +13,27 @@
     inputs.self.modules.nixos.profile-system # imported via default.nix
   ];
 
-    # openssl rand -hex 4
-    boot.zfs.forceImportRoot = false;
-    networking.hostId = "cf97b6ff";
+  # openssl rand -hex 4
+  boot.zfs.forceImportRoot = false;
+  networking.hostId = "cf97b6ff";
 
-    custom = {
-      profiles.system = {
-        core.enable = true;
-        server.enable = true;
-      };
-
-      systemStateVersion = "25.05";
-      motd.message = ''
-         ___ ___                             _______             __       __               __
-        |   |   .-----.--------.-----.______|   _   .-----.-----|__.-----|  |_.---.-.-----|  |_
-        |.  |   |  _  |        |  -__|______|.  |   |__ --|__ --|  |__ --|   _|  _  |     |   _|
-        |.  _   |_____|__|__|__|_____|      |.  _   |_____|_____|__|_____|____|___._|__|__|____|
-        |:  |   | powered by NixOS          |:  |   |
-        |::.|:. |                           |::.|:. |
-        `--- ---'                           `--- ---'
-      '';
+  custom = {
+    profiles.system = {
+      core.enable = true;
+      server.enable = true;
     };
+
+    systemStateVersion = "25.05";
+    motd.message = ''
+       ___ ___                             _______             __       __               __
+      |   |   .-----.--------.-----.______|   _   .-----.-----|__.-----|  |_.---.-.-----|  |_
+      |.  |   |  _  |        |  -__|______|.  |   |__ --|__ --|  |__ --|   _|  _  |     |   _|
+      |.  _   |_____|__|__|__|_____|      |.  _   |_____|_____|__|_____|____|___._|__|__|____|
+      |:  |   | powered by NixOS          |:  |   |
+      |::.|:. |                           |::.|:. |
+      `--- ---'                           `--- ---'
+    '';
+  };
 
   virtualisation.incus.enable = true;
 

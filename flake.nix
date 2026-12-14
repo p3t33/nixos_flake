@@ -57,12 +57,9 @@
 
       # Discover NixOS machines by directory name.
       # Only directories containing configuration.nix are included.
-      machinesByDirectoryName = lib.filterAttrs
-        (name: type:
-          type == "directory"
-          && builtins.pathExists ./machines/${name}/configuration.nix
-        )
-        (builtins.readDir ./machines);
+      machinesByDirectoryName = lib.filterAttrs (
+        name: type: type == "directory" && builtins.pathExists ./machines/${name}/configuration.nix
+      ) (builtins.readDir ./machines);
 
       # one of the machines has different username which
       # is stated here, this section is used to change
@@ -74,21 +71,26 @@
       };
 
       # function that applies common logic for all of the machines.
-      mkHost = { hostName, primeUsername ? "kmedrish" }: lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit inputs pkgs-unstable;
-          hostSpecific = { inherit hostName primeUsername; };
+      mkHost =
+        {
+          hostName,
+          primeUsername ? "kmedrish",
+        }:
+        lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit inputs pkgs-unstable;
+            hostSpecific = { inherit hostName primeUsername; };
+          };
+          modules = [
+            ./machines/${hostName}/configuration.nix
+            inputs.home-manager.nixosModules.home-manager
+            inputs.nix-index-database.nixosModules.nix-index
+            inputs.sops-nix.nixosModules.sops
+            inputs.disko.nixosModules.disko
+            inputs.hermes-agent.nixosModules.default
+          ];
         };
-        modules = [
-          ./machines/${hostName}/configuration.nix
-          inputs.home-manager.nixosModules.home-manager
-          inputs.nix-index-database.nixosModules.nix-index
-          inputs.sops-nix.nixosModules.sops
-          inputs.disko.nixosModules.disko
-          inputs.hermes-agent.nixosModules.default
-        ];
-      };
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
@@ -98,14 +100,9 @@
       systems = [ system ];
 
       flake = {
-        nixosConfigurations = lib.mapAttrs
-          (machineName: _:
-            mkHost (
-              (machineOverrides.${machineName} or {})
-              // { hostName = machineName; }
-            )
-          )
-          machinesByDirectoryName;
+        nixosConfigurations = lib.mapAttrs (
+          machineName: _: mkHost ((machineOverrides.${machineName} or { }) // { hostName = machineName; })
+        ) machinesByDirectoryName;
 
         # Created for the case I would like to apply home manger settings on non NixOS
         # OS such as Lubuntu.

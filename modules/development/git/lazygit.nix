@@ -1,7 +1,14 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.lazygit = { config, lib, pkgs, pkgs-unstable, ... }:
+    homeManager.lazygit =
+      {
+        config,
+        lib,
+        pkgs,
+        pkgs-unstable,
+        ...
+      }:
 
       let
         colors = {
@@ -24,9 +31,15 @@
             package = pkgs-unstable.lazygit;
             settings = {
               gui.theme = {
-                activeBorderColor = [ colors.accent "bold" ];
+                activeBorderColor = [
+                  colors.accent
+                  "bold"
+                ];
                 inactiveBorderColor = [ colors.dark_foreground ];
-                searchingActiveBorderColor = [ colors.accent "bold" ];
+                searchingActiveBorderColor = [
+                  colors.accent
+                  "bold"
+                ];
                 optionsTextColor = [ colors.accent ];
                 selectedLineBgColor = [ colors.selection ];
                 inactiveViewSelectedLineBgColor = [ colors.lighter_background ];
@@ -39,8 +52,7 @@
               };
               promptToReturnFromSubprocess = false;
               git = {
-                diffRenderers =
-                [
+                diffRenderers = [
                   {
                     # By default, tools like git use a pager to display
                     # their output, so you can comfortably read through long diffs
@@ -51,8 +63,8 @@
 
                   }
                   {
-                      type = "extDiff";
-                      command = "${lib.getExe pkgs.difftastic} --color=always";
+                    type = "extDiff";
+                    command = "${lib.getExe pkgs.difftastic} --color=always";
                   }
                 ];
               };

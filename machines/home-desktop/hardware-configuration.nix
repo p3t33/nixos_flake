@@ -12,13 +12,13 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-    custom = {
-      hardware = {
-        amd.enable = true;
-        amdHardwareDecoding.enable  = true;
-        cpuVendor = "amd";
-      };
+  custom = {
+    hardware = {
+      amd.enable = true;
+      amdHardwareDecoding.enable = true;
+      cpuVendor = "amd";
     };
+  };
 
   boot.initrd.availableKernelModules = [
     "xhci_pci"

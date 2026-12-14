@@ -1,7 +1,8 @@
 { ... }:
 {
-  flake.modules.nixos.environment-variables = { ... }:
-{
-  environment.variables.EDITOR = "nvim";
-};
+  flake.modules.nixos.environment-variables =
+    { ... }:
+    {
+      environment.variables.EDITOR = "nvim";
+    };
 }

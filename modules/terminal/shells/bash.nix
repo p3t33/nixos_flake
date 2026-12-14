@@ -1,12 +1,12 @@
 { ... }:
 {
-  flake.modules.homeManager.bash = { config, lib,  ... }:
-{
+  flake.modules.homeManager.bash =
+    { config, lib, ... }:
+    {
 
-  config = lib.mkIf config.programs.bash.enable {
-    programs.bash = {
+      config = lib.mkIf config.programs.bash.enable {
+        programs.bash = {
+        };
+      };
     };
-  };
-};
 }
-

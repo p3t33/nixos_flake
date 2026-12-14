@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.delta = { config, lib, ... }:
+    homeManager.delta =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.delta.enable {
           programs.delta = {

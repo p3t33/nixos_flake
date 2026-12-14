@@ -1,7 +1,10 @@
 { ... }:
 {
-  flake.modules.nixos.profile-system = { config, lib, ... }:
-    let g = config.custom.profiles.system; in
+  flake.modules.nixos.profile-system =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.system;
+    in
     {
       config = lib.mkIf g.desktop.enable {
         custom.apps.desktopEnvironment.enable = true;
@@ -11,8 +14,11 @@
       };
     };
 
-  flake.modules.nixos.profile-system-services = { config, lib, ... }:
-    let g = config.custom.profiles.systemServices; in
+  flake.modules.nixos.profile-system-services =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.systemServices;
+    in
     {
       config = lib.mkMerge [
         (lib.mkIf g.desktop.common.enable {
@@ -32,8 +38,11 @@
       ];
     };
 
-  flake.modules.homeManager.profile-home-manager = { config, lib, ... }:
-    let g = config.custom.profiles.homeManager; in
+  flake.modules.homeManager.profile-home-manager =
+    { config, lib, ... }:
+    let
+      g = config.custom.profiles.homeManager;
+    in
     {
       config = lib.mkMerge [
         (lib.mkIf g.desktop.common.enable {

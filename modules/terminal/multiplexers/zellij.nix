@@ -1,14 +1,14 @@
 { ... }:
 {
-  flake.modules.homeManager.zellij = { config, lib, ... }:
+  flake.modules.homeManager.zellij =
+    { config, lib, ... }:
 
-{
+    {
 
-  config = lib.mkIf config.programs.zellij.enable {
-    programs.zellij = {
-      # enable = true;
+      config = lib.mkIf config.programs.zellij.enable {
+        programs.zellij = {
+          # enable = true;
+        };
+      };
     };
-  };
-};
 }
-

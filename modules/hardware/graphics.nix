@@ -1,10 +1,11 @@
 { ... }:
 {
-  flake.modules.nixos.graphics = { config, pkgs, ... }:
-{
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-};
+  flake.modules.nixos.graphics =
+    { config, pkgs, ... }:
+    {
+      hardware.graphics = {
+        enable = true;
+        enable32Bit = true;
+      };
+    };
 }

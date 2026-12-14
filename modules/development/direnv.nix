@@ -1,7 +1,8 @@
 { ... }:
 {
   flake.modules = {
-    homeManager.direnv = { config, lib, ... }:
+    homeManager.direnv =
+      { config, lib, ... }:
       {
         config = lib.mkIf config.programs.direnv.enable {
           programs.direnv = {
