@@ -20,7 +20,7 @@
             domain = "*.${appsDomain}";
             server = "https://acme-v02.api.letsencrypt.org/directory";
             dnsProvider = "cloudflare";
-            keyType = "rsa4096";
+            keyType = "ec384";
             group = config.services.nginx.group;
             credentialFiles."CF_DNS_API_TOKEN_FILE" = config.sops.secrets."cloudflare/acme-api-token".path;
           };
