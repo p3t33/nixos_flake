@@ -84,6 +84,8 @@
         services.calibre-web = {
           package = pkgs.calibre-web.overridePythonAttrs (old: {
             pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "requests" ];
+            # Calibre-Web skips the Amazon metadata provider if it cannot import bs4.
+            dependencies = (old.dependencies or [ ]) ++ [ pkgs.python3Packages.beautifulsoup4 ];
           });
           user = "calibre-web";
           group = config.custom.shared.mediaGroup;
